@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find outfit ideas for the current weather and your personal style.">
+  <title>Weather Wardrobe</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Weather Wardrobe</h1>
+      <p>Find outfit ideas for the current weather and your style.</p>
+    </header>
+    <form id="search">
+      <label>City
+        <input name="city" placeholder="e.g. Tel Aviv" required minlength="2" maxlength="100">
+      </label>
+      <label>Style
+        <select name="style">
+          <option value="casual">Casual</option>
+          <option value="formal">Formal / Business</option>
+          <option value="streetwear">Streetwear</option>
+          <option value="sporty">Sporty / Active</option>
+          <option value="minimalist">Minimalist</option>
+        </select>
+      </label>
+      <label class="notes">Style notes <small>(optional)</small>
+        <input name="nuance" maxlength="80" placeholder="e.g. neutral colors">
+      </label>
+      <button type="submit" id="submit">Find outfits</button>
+      <div id="choices" class="notes" hidden>
+        <label>Which city did you mean?
+          <select id="place" disabled></select>
+        </label>
+      </div>
+    </form>
+    <p id="status" role="status">Enter a city to get started.</p>
+    <p id="error" role="alert" hidden></p>
+    <div id="result" hidden>
+      <section class="weather" aria-labelledby="city-name">
+        <h2 id="city-name"></h2>
+        <p id="temperature"></p>
+        <p id="condition"></p>
+        <dl>
+          <div><dt>Feels like</dt><dd id="feels"></dd></div>
+          <div><dt>Wind</dt><dd id="wind"></dd></div>
+        </dl>
+        <a href="https://open-meteo.com/">Weather data by Open-Meteo</a>
+      </section>
+      <section aria-labelledby="outfits-heading">
+        <h2 id="outfits-heading">Outfit ideas</h2>
+        <p id="explanation"></p>
+        <p id="image-status" hidden></p>
+        <p id="photo-search" hidden></p>
+        <p id="pexels-credit" hidden><a href="https://www.pexels.com/">Photos provided by Pexels</a></p>
+        <div class="grid" id="photos"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
